@@ -21,6 +21,11 @@ else
   export PATH="${PI_AGENT_DIR}/bin:${PATH}"
 fi
 
+if ! command -v pi >/dev/null 2>&1; then
+  echo "error: pi not found on PATH after install (checked ${PI_AGENT_DIR}/bin)" >&2
+  exit 1
+fi
+
 # --- 2. Install npm packages (extensions) ---
 for pkg in "${PACKAGES[@]}"; do
   echo "==> pi install ${pkg}"
